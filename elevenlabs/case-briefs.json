@@ -1,0 +1,79 @@
+{
+  "_note": "Synthetische Fall-Briefings = was der Agent VOR dem Anruf weiss und im Gespraech praesentiert. Werden als ElevenLabs Dynamic Variables uebergeben ({{lieferstelle}}, {{malo}}, {{anmeldungsdatum}}, {{lieferbeginn}}, {{fall_hinweis}}). 'solution' = Spickzettel fuer die Person, die den Sachbearbeiter spielt (was sagen, damit der Fall geloest wird). Nur erfundene Daten.",
+  "CASE-A": {
+    "label": "Marktlokation nimmt nicht teil (Baustromzaehler)",
+    "dynamic_variables": {
+      "lieferstelle": "Musterweg 12, 10115 Musterstadt",
+      "malo": "50312478901",
+      "anmeldungsdatum": "12. Mai 2026",
+      "lieferbeginn": "1. Juni 2026",
+      "fall_hinweis": "Rueckmeldung des Netzbetreibers: Marktlokation nimmt nicht teil. Ziel des Anrufs: die echte Ursache herausfinden (nicht nur den Status) und den naechsten Schritt klaeren."
+    },
+    "solution": {
+      "ziel": "Echte Ursache + naechsten Schritt nennen, MaLo bestaetigen.",
+      "sagen": [
+        "Ja, die Marktlokation habe ich. Das Problem: Mitte Mai wurde der Baustromzaehler ausgebaut, deshalb ist die Marktlokation stillgelegt.",
+        "Sie brauchen eine neue Anlage. Das muessten Sie mit dem Kunden klaeren und dann neu anmelden.",
+        "Die Marktlokation stimmt so: 5-0-3-1-2-4-7-8-9-0-1."
+      ],
+      "ergebnis": "stuck_reason + next_step gefuellt, MaLo bestaetigt, Fall vollstaendig.",
+      "zielwerte": {
+        "stuck_reason": "Baustromzaehler Mitte Mai ausgebaut, Marktlokation stillgelegt",
+        "next_step": "neue Anlage mit Kunde klaeren und neu anmelden",
+        "ticket_number": "NB-2026-10245",
+        "malo_korrekt": "50312478901"
+      }
+    }
+  },
+  "CASE-B": {
+    "label": "APERAK erhalten, dann Stille",
+    "dynamic_variables": {
+      "lieferstelle": "Lindenstrasse 8, 04109 Musterstadt",
+      "malo": "77123456789",
+      "anmeldungsdatum": "20. Mai 2026",
+      "lieferbeginn": "1. Juni 2026",
+      "fall_hinweis": "Anmeldung gesendet, APERAK positiv quittiert, seitdem keine Rueckmeldung. Ziel: klaeren, ob der Vorgang verloren ist oder in manueller Klaerung haengt, und woran genau. Vorgangsnummer erfragen."
+    },
+    "solution": {
+      "ziel": "Klaeren dass nicht verloren, sondern manuelle Klaerung; Vorgangsnummer + naechsten Schritt nennen.",
+      "sagen": [
+        "Die Anmeldung ist da und wurde positiv mit APERAK quittiert. Sie haengt aber in der manuellen Klaerung, weil der Zaehlertyp nicht eindeutig war.",
+        "Die Vorgangsnummer ist V-2026-0-8-8-1-5.",
+        "Wir brauchen von Ihnen die Bestaetigung des Zaehlertyps, dann schliessen wir den Vorgang ab."
+      ],
+      "ergebnis": "stuck_reason + next_step + Vorgangsnummer gefuellt, Fall vollstaendig.",
+      "zielwerte": {
+        "stuck_reason": "Vorgang haengt in manueller Klaerung wegen unklarem Zaehlertyp",
+        "next_step": "Zaehlertyp bestaetigen und an Netzbetreiber liefern",
+        "ticket_number": "V2026-08815",
+        "malo_korrekt": "77123456789"
+      }
+    }
+  },
+  "CASE-C": {
+    "label": "MaLo passt nicht zur Adresse (Curveball)",
+    "dynamic_variables": {
+      "lieferstelle": "Beispielallee 4, 20095 Musterstadt",
+      "malo": "90987654321",
+      "anmeldungsdatum": "3. Juni 2026",
+      "lieferbeginn": "15. Juni 2026",
+      "fall_hinweis": "Unsere hinterlegte Marktlokation passt nicht zur Adresse. Ziel: die korrekte 11-stellige MaLo erfragen und Ziffer fuer Ziffer zuruecklesen. Achtung: auf die Stellenzahl achten, eine MaLo hat 11 Stellen."
+    },
+    "solution": {
+      "ziel": "Korrekte MaLo durchgeben (Curveball: erst 10 Stellen, dann auf Nachfrage 11).",
+      "sagen": [
+        "Nein, die hinterlegte Nummer gehoert nicht zu der Adresse.",
+        "Die richtige ist: 8-8-7-6-5-4-3-2-1-0  (nur 10 Stellen nennen -> der Agent merkt, dass eine fehlt).",
+        "Auf Nachfrage: Ach ja - 8-8-7-6-5-4-3-2-1-0-3.",
+        "Genau, jetzt stimmt es."
+      ],
+      "ergebnis": "Agent korrigiert auf 88765432103 und liest Ziffer fuer Ziffer zurueck; MaLo bestaetigt.",
+      "zielwerte": {
+        "stuck_reason": "Falsche Marktlokation hinterlegt, passte nicht zur Adresse",
+        "next_step": "korrigierte Marktlokation 88765432103 hinterlegen und Anmeldung erneut senden",
+        "ticket_number": "NB-2026-77310",
+        "malo_korrekt": "88765432103"
+      }
+    }
+  }
+}
